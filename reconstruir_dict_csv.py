@@ -9,7 +9,12 @@ def validar_reconstruir_diccionario(bandera: bool):
         print("No se puedo reconstruir el diccionario para el juego.")
 
 
-def crear_estructura_base():
+def crear_estructura_base() -> list:
+    """_summary_
+
+    Returns:
+        list: Retorna una lista que representa la estructura base del diccionario del juego.
+    """
 
     lista = []
     lista_banderas = [False, False, False]
@@ -24,18 +29,34 @@ def crear_estructura_base():
     return lista
 
 
-def extraer_letras(cadena: str):
+def extraer_letras(cadena: str) -> list:
+    """_summary_
+
+    Args:
+        cadena (str): String recibido por parametro que a las letras del juego.
+
+    Returns:
+        list: Retorna una lista con las letras del juego.
+    """
+
     letras = []
 
     for i in range(len(cadena)):
-        c = cadena[i]
-        if c != " ":
-            letras.append(c)
+        if cadena[i] != " ":
+            letras.append(cadena[i])
 
     return letras
 
 
-def validar_nivel(texto: str):
+def validar_nivel(texto: str) -> int|None:
+    """_summary_
+
+    Args:
+        texto (str): Recibe un string que represanta al numero del nivel.
+
+    Returns:
+        int|None: Si se transforma el string y es un numero entero, la funcion lo retorna. caso contrario, retorna None. 
+    """
 
     nivel_valido = None
 
@@ -49,7 +70,15 @@ def validar_nivel(texto: str):
     return nivel_valido
 
 
-def procesar_linea(linea: str):
+def procesar_linea(linea: str) -> dict:
+    """_summary_
+
+    Args:
+        linea (str): String recibido por parametro que fue extraido de un archivo csv.
+
+    Returns:
+        dict: La funcion retorna esa linea en un diccionario. guardando cada uno de sus datos en diferentes keys.
+    """
 
     resultado = {"error": False, "nivel": None, "partida": None}
 
@@ -80,7 +109,15 @@ def procesar_linea(linea: str):
 
 
 def reconstruir_diccionario(path: str) -> list:
+    """_summary_
 
+    Args:
+        path (str): String recibido por parametro que representa al path de un archivo csv.
+
+    Returns:
+        list: La funcion abre ese path para guardar cada uno de sus datos en una lista de diccionarios.
+    """
+    
     lista_final = crear_estructura_base()
     hubo_error = False
 

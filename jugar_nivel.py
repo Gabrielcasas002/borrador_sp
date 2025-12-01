@@ -2,6 +2,7 @@ from niveles import *
 import os
 
 def mostrar_encabezado(nivel: int, ronda: int):
+    
     os.system("cls")
     print(f"\nNivel {nivel}\n")
     print(f"Ronda {ronda} / 3\n")

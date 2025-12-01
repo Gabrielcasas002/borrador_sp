@@ -1,10 +1,26 @@
-from Funciones_generales_comodin import *
-from funciones_recorrer_comodin import * 
+from generales_tateti import *
+from recorrer_tateti import * 
 import os
 
 grilla = crear_matriz(3, 3, "_")
 
-def jugar_tateti(grilla: list):
+def jugar_tateti(grilla: list) -> int:
+    """_summary_
+
+    Inicia una partida de Tateti entre el usuario y la maquina
+
+    La funcion alterna turnos entre el usuario y la maquina. El juego termina hasta que uno de los gane,
+    o se llene el tableo (empate)
+
+    Args:
+        grilla (list): Matriz 3x3 que representa el tablero del juego
+
+    Returns:
+        int: Entero que representa quien gano la partida
+             Retorna "1" si gano el usuario
+             Retorna "2" si gano la mquina
+             Retorna "3" si empataron la partida
+    """
     bandera = True
     maquina = True
     Ganador = 0
@@ -18,7 +34,7 @@ def jugar_tateti(grilla: list):
             bandera = False
             break
         
-        if ingresar_jugada(grilla, 3) == False:
+        if ingresar_jugada(grilla) == False:
             os.system("cls")
             print("Error... vuelva a intentarlo más tarde")
             bandera = False
@@ -43,8 +59,26 @@ def jugar_tateti(grilla: list):
     
     return Ganador
         
-def ingresar_jugada(grilla: list, reintentos: int = 3):
+def ingresar_jugada(grilla: list) -> bool:
+    """_summary_
+
+    Funcion que permite que el usuario ingrese su jugada en la grilla
+
+    El jugador selecciona una fila y columna, y la funcion valida si 
+    la casilla esta disponible, y marca con "X" la casilla. En caso de estar ocupada, o 
+    el usuario seleccione una fila o columna invalida, tiene 3 reintentos para hacer un 
+    ingreso valido.
+
+    Args:
+        grilla (list): Matriz 3x3 que representa el tablero del juego
+
+    Returns:
+        bool: Retorna True si la jugada se realizo correctamente
+              Retorna False si hubo un error al ingresar y se terminaron los reintentos
+    """
     contador = 0
+    reintentos = 3
+    
     ingreso_valido = True
 
     fila = get_int("En qué fila queres ingresar: ", "Error, esa fila no existe", 0, 2, 3)

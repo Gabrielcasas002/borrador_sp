@@ -78,13 +78,14 @@ def combinar_listas(lista_ubicar: list, lista_revelada: list, lista_palabras: li
     """_summary_
 
     Args:
-        lista_ubicar (list): _description_
-        lista_revelada (list): _description_
-        lista_palabras (list): _description_
+        lista_ubicar (list): Lista recibida por parametro con el comodin ubicar_letra aplicado.
+        lista_revelada (list): Lista recibida por parametro con el comodin revelar_mitad aplicado.
+        lista_palabras (list): Lista de palabras recibida por parametro.
 
     Returns:
-        list: _description_
+        list: La funcion retorna una nueva lista combinando las listas de ubicar_letra y revelar_mitad
     """
+
     lista = []
 
     for i in range(len(lista_palabras)):
@@ -101,12 +102,12 @@ def armar_palabra_comodin(palabra_real: str, palabra_ubicada: str, palabra_revel
     """_summary_
 
     Args:
-        palabra_real (str): _description_
-        palabra_ubicada (str): _description_
-        palabra_revelada (str): _description_
+        palabra_real (str): String recibido por parametro que representa a la palabra real sin modificaciones.
+        palabra_ubicada (str): String recibido por parametro con el comodin ubicar_letra aplicado.
+        palabra_revelada (str): String recibido por parametro que podria tener el comodin revelar_mitad aplicado.
 
     Returns:
-        str: _description_
+        str: La funcion recorre los caracteres de cada string. Retorna un nuevo string combinando los strings de palabra_ubicada y palabra_revelar.
     """
 
     palabra_final = ""

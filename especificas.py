@@ -11,7 +11,7 @@ def listar_palabras(palabras_asociadas: list, palabras_descubiertas: list) -> li
         palabras_descubiertas (list): Lista de palabras descubiertas por el usuario recibida por parametro.
 
     Returns:
-        list: 
+        list: recorre ambas listas y retorna una nueva sin elementos repetidos.
     """
 
     palabras_total = []
@@ -127,7 +127,7 @@ def elegir_nivel(diccionario_niveles: list, numero: int) -> dict:
             return diccionario_niveles[i]
 
 
-# Cambiar el nombre
+
 def elegir_palabras_nivel(nivel: dict, letras: list) -> list:
     """_summary_
 

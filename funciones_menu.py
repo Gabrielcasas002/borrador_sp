@@ -1,6 +1,6 @@
-from estadisticas import *
+from funciones_estadisticas import *
 from funciones_mostrar import *
-from main_juego import *
+from jugar_juego import *
 
 def ver_estadisticas(usuario, estadisticas):
     if usuario == None:

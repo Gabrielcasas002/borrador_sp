@@ -53,6 +53,7 @@ def get_int(mensaje: str, mensaje_error: str, minimo: int, maximo: int, reintent
 
     return resultado
 
+
 def validar_numero_entero(cadena: str) -> bool:
     """summary
 
@@ -80,7 +81,19 @@ def validar_numero_entero(cadena: str) -> bool:
 
     return bandera
 
+
 def tablero_lleno(grilla: list) -> bool:
+    """_summary_
+
+    Verifica si el tablero esta lleno, recorriendo toda la matriz
+
+    Args:
+        grilla (list): Matriz 3x3 del tateti
+
+    Returns:
+        bool: Retorna True si el tablero esta lleno
+              Retorna False si hay espacios disponibles
+    """
     lleno = True
 
     for i in range(len(grilla)):
@@ -91,7 +104,17 @@ def tablero_lleno(grilla: list) -> bool:
     return lleno
 
 
-def ingresar_maquina(grilla: list):
+def ingresar_maquina(grilla: list) -> bool:
+    """_summary_
+
+    Realiza una jugada automatica para la maquina
+
+    Args:
+        grilla (list): Matriz 3x3 del tateti
+
+    Returns:
+        bool: Retorna False cuando la maquina logra hacer su jugada
+    """
 
     maquina = True
 
@@ -107,6 +130,17 @@ def ingresar_maquina(grilla: list):
 
 
 def estado_partida(grilla: list) -> bool:
+    """_summary_
+
+    Analiza el estado actual de la partida 
+
+    Args:
+        grilla (list): Matriz 3x3 del tateti
+
+    Returns:
+        bool: Retorna False si hay un ganador, y hay que terminar la partida
+              Retorna True si aun no gano nadie, y la partida continua
+    """
     seguir = True
 
     if seguir == True and verificar_filas(grilla) == False:

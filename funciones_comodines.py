@@ -1,6 +1,6 @@
 from comodines import *
 from especificas import *
-from combinar import *
+from combinar_comodines import *
 import os
 
 

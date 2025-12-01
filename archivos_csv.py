@@ -4,6 +4,13 @@ from especificas import *
 
 
 def validar_crear_csv(bandera: bool):
+    """summary
+
+    Muestra un mensaje indicando si no hubo problemas creando el CSV
+
+    Args:
+        bandera (bool): Booleano que indica si fallo el proceso
+    """
 
     if bandera == False:
         print("El CSV fue creado con exito !!!")
@@ -12,6 +19,13 @@ def validar_crear_csv(bandera: bool):
 
 
 def crear_csv(diccionario: dict):
+    """summary
+
+    Crea un archivo CSV "diccionario_juego.csv" con los niveles, letras y palabras del juego
+
+    Args:
+        diccionario (dict): Diccionario que contiene los niveles, letras y palabras del juego
+    """
 
     diccionario_copia = copiar_lista(diccionario)
     hubo_error = False
